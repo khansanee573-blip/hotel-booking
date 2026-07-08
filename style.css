@@ -1,0 +1,392 @@
+/* CSS Variable ও রুট ডিজাইন */
+:root {
+  --bg-main: #fbf6f0;
+  --bg-sidebar: #fffbf7;
+  --text-dark: #2c2520;
+  --text-muted: #8c827a;
+  --accent-orange: #c85a32;
+  --card-welcome: #a34221;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- SIDEBAR STYLES --- */
+.sidebar {
+  width: 280px;
+  background-color: var(--bg-sidebar);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #f0e6dc;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent-orange);
+  margin-bottom: 40px;
+}
+
+.guest-nav ul {
+  list-style: none;
+}
+
+.guest-nav li {
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.guest-nav li.active {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.badge {
+  background-color: var(--accent-orange);
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.weather-box {
+  background: linear-gradient(135deg, #fbe8a6 0%, #f4cb43 100%);
+  margin-top: auto;
+  padding: 20px;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(244, 203, 67, 0.2);
+}
+
+.weather-title {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: #705505;
+  display: block;
+}
+
+.temp {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  display: block;
+  margin: 4px 0;
+}
+
+.weather-desc {
+  font-size: 0.8rem;
+  color: #705505;
+}
+
+.sidebar-footer {
+  margin-top: 40px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* --- MAIN CONTENT STYLES --- */
+.main-content {
+  flex: 1;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.booking-status {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.main-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+.main-header h1 em {
+  color: var(--accent-orange);
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-size: 0.9rem;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid #dcd3ca;
+}
+
+.btn-primary {
+  background-color: #1a1715;
+  color: white;
+}
+
+/* --- CARDS ANIMATION AREA (HOVER TO FAN) --- */
+.cards-display-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.cards-wrapper {
+  position: relative;
+  width: 650px;
+  height: 380px;
+}
+
+.card {
+  position: absolute;
+  width: 340px;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Receipt Card (বাম পাশে বাঁকা হয়ে থাকবে) */
+.receipt-card {
+  background-color: #ffffff;
+  left: 40px;
+  top: 10px;
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+
+/* Welcome Card (ডান পাশে ওপরে থাকবে) */
+.welcome-card {
+  background: linear-gradient(145deg, #bd4f2a, #853216);
+  color: #fff;
+  right: 60px;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+/* 🔥 HOVER EFFECT (মাউস আনলে ফ্যান হয়ে দুপাশে সরে যাবে) */
+.cards-wrapper:hover .receipt-card {
+  transform: translate(-70px, -10px) rotate(-12deg);
+}
+
+.cards-wrapper:hover .welcome-card {
+  transform: translate(70px, 10px) rotate(10deg);
+}
+
+/* ইন্টারনাল কার্ড ডিজাইন */
+.card-label {
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+.welcome-card .card-label { color: #f3bca2; }
+
+.receipt-meta {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #e8dfd7;
+  padding-bottom: 15px;
+}
+
+.check-dates {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.date-label { font-size: 0.65rem; color: var(--text-muted); display: block; }
+.main-date { font-family: 'Playfair Display', serif; font-size: 1.6rem; display: block; margin: 4px 0; }
+.day-time { font-size: 0.75rem; color: var(--text-muted); }
+
+.bill-details {
+  list-style: none;
+  font-size: 0.8rem;
+  border-top: 1px solid #f0e6dc;
+  padding-top: 15px;
+}
+
+.bill-details li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.total-row {
+  border-top: 1px solid #2c2520;
+  padding-top: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  font-size: 0.75rem;
+}
+
+.barcode {
+  font-family: monospace;
+  letter-spacing: -1px;
+  font-weight: bold;
+}
+
+/* Welcome Card Details */
+.welcome-header { display: flex; justify-content: space-between; }
+.welcome-body { margin: 30px 0; }
+.host-intro { font-family: 'Playfair Display', serif; font-style: italic; color: #f3bca2; }
+.welcome-body h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 400; margin-bottom: 15px; }
+.welcome-body p { font-size: 0.85rem; line-height: 1.6; color: #fbe3d6; }
+.welcome-footer { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 15px; }
+
+.hover-indicator {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-top: 20px;
+}
+
+/* --- BOTTOM THREE COLUMNS --- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.info-card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.icon-holder {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orange-bg { background-color: #fbeee9; }
+.blue-bg { background-color: #eef2fc; }
+.pink-bg { background-color: #fceef3; }
+
+.info-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.info-num {
+  position: absolute;
+  right: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #dfd5cb;
+}
+
+.info-card h3 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.sub-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 15px;
+}
+
+.info-card p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #5c524a;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #f8f5f2;
+  font-size: 0.8rem;
+}
+
+.pass-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-btn {
+  background-color: #f4eee7;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Hotel booking confirmation page</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Container -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">☀️</span> Maison Soleil
+    </div>
+
+    <nav class="guest-nav">
+      <ul>
+        <li class="active"><span>🏠 Your stay</span> <span class="badge">1</span></li>
+        <li><span>🏡 The house</span></li>
+        <li><span>📍 Around town</span></li>
+        <li><span>🍳 Breakfast</span></li>
+        <li><span>💬 Messages</span></li>
+      </ul>
+    </nav>
+
+    <div class="weather-box">
+      <div class="weather-info">
+        <span class="weather-title">TODAY IN CASSIS</span>
+        <span class="temp">27°</span>
+        <span class="weather-desc">Sunny · light breeze</span>
+      </div>
+      <div class="weather-sun"></div>
+    </div>
+
+    <footer class="sidebar-footer">
+      <p>EST. 1987</p>
+      <p>MAISON SOLEIL · 12 RUE DES OLIVIERS · CASSIS</p>
+      <p>© 2026 MAISON SOLEIL</p>
+    </footer>
+  </aside>
+
+  <!-- Main Content Container -->
+  <main class="main-content">
+    
+    <header class="main-header">
+      <div class="header-left">
+        <span class="booking-status">BOOKING · CONFIRMED</span>
+        <h1>Bienvenue, <em>Lucia.</em></h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary">Print receipt</button>
+        <button class="btn btn-primary">Add to calendar</button>
+      </div>
+    </header>
+
+    <!-- Interactive Cards Section (Hover to Fan) -->
+    <section class="cards-display-area">
+      <div class="cards-wrapper">
+        
+        <!-- Receipt Card (Left/Back) -->
+        <article class="card receipt-card">
+          <div class="card-top">
+            <div>
+              <span class="card-label">RECEIPT</span>
+              <h3>Your stay</h3>
+            </div>
+            <div class="receipt-meta">
+              <span>№ MS-2026</span>
+              <span>0421-AH</span>
+            </div>
+          </div>
+          
+          <div class="check-dates">
+            <div class="date-block">
+              <span class="date-label">CHECK IN</span>
+              <span class="main-date">25 Apr</span>
+              <span class="day-time">Saturday · 15:00</span>
+            </div>
+            <div class="date-block">
+              <span class="date-label">CHECK OUT</span>
+              <span class="main-date">29 Apr</span>
+              <span class="day-time">Wednesday · 11:00</span>
+            </div>
+          </div>
+
+          <ul class="bill-details">
+            <li><span>Room · La Garrigue × 4 nights</span> <span>€ 620.00</span></li>
+            <li><span>Breakfast · 2 guests</span> <span>€ 96.00</span></li>
+            <li><span>Tourist tax</span> <span>€ 14.40</span></li>
+            <li class="total-row"><span>TOTAL PAID</span> <span>€ 730.40</span></li>
+          </ul>
+
+          <div class="card-bottom">
+            <span class="payment-info">PAID · WISE · GBP</span>
+            <div class="barcode">||||| | |||| || ||| |||</div>
+          </div>
+        </article>
+
+        <!-- Welcome Card (Right/Front) -->
+        <article class="card welcome-card">
+          <div class="welcome-header">
+            <span class="card-label">WELCOME CARD</span>
+            <span class="sun-icon">☀️</span>
+          </div>
+          <div class="welcome-body">
+            <span class="host-intro">A note from your host,</span>
+            <h2>Margaux.</h2>
+            <p>We're so glad you're coming. The shutters will be open, the lemonade cold, and the cat - Poivre - pretending not to notice you.</p>
+          </div>
+          <div class="welcome-footer">
+            <span class="date-label">ROOM</span>
+            <h3>La Garrigue</h3>
+          </div>
+        </article>
+
+      </div>
+      <div class="hover-indicator">✦ HOVER TO FAN ✦</div>
+    </section>
+
+    <!-- Bottom Info Grid -->
+    <section class="info-grid">
+      
+      <!-- Block 1 -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <span class="icon-holder orange-bg">🔑</span>
+          <span class="info-title">ARRIVAL</span>
+          <span class="info-num">01</span>
+        </div>
+        <h3>Check-in from 15:00</h3>
+        <span class="sub-date">Sat, 25 April</span>
+        <p>Ring the brass bell by the blue door. If we're at the market, the key is in the terracotta pot by the olive tree.</p>
+      </div>
+
+      <!-- Block 2 -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <span class="icon-holder blue-bg">📶</span>
+          <span class="info-title">WIFI</span>
+          <span class="info-num">02</span>
+        </div>
+        <h3>Le Soleil · Guest</h3>
+        <span class="sub-date">Password below</span>
+        <div class="data-row">
+          <span>NETWORK</span>
+          <strong>Le Soleil · Guest</strong>
+        </div>
+        <div class="data-row">
+          <span>PASSWORD</span>
+          <div class="pass-copy">
+            <strong>soleil-2026</strong>
+            <button class="copy-btn">COPY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 3 -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <span class="icon-holder pink-bg">🍳</span>
+          <span class="info-title">BREAKFAST</span>
+          <span class="info-num">03</span>
+        </div>
+        <h3>Served 8 – 10:30</h3>
+        <span class="sub-date">On the terrace</span>
+        <p>Fresh figs, Marseille honey, pain au levain, and espresso. Gluten-free option? Leave a note the night before.</p>
+      </div>
+
+    </section>
+
+  </main>
+</body>
+</html>
